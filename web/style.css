@@ -28,3 +28,7 @@
 
 .author-note { max-width: 720px; margin: 28px auto 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .author-note a { color: var(--accent); text-underline-offset: 3px; }
+
+body{overflow-x:clip}
+.jarvis-hairline-stage{display:flex;align-items:center;justify-content:center;padding:12px;margin-bottom:14px;border:1px solid var(--border);border-radius:10px;background:#101719;color:#8da282}
+.jarvis-hairline{width:100%;max-width:148px;height:auto;transition:transform .22s cubic-bezier(.22,1,.36,1)}

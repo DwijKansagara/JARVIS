@@ -246,3 +246,17 @@ if (SpeechRecognition) {
 }
 restoreSavedState();
 window.addEventListener('pagehide', () => { request?.abort(); recognition?.abort(); window.speechSynthesis?.cancel(); });
+
+const jarvisHairline = document.getElementById("jarvisHairline");
+const jarvisSvg = jarvisHairline?.querySelector(".jarvis-hairline");
+if (jarvisHairline && jarvisSvg && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  jarvisHairline.addEventListener("pointermove", (e) => {
+    const r = jarvisHairline.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    jarvisSvg.style.transform = `perspective(420px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 7).toFixed(2)}deg)`;
+  });
+  jarvisHairline.addEventListener("pointerleave", () => {
+    jarvisSvg.style.transform = "";
+  });
+}
